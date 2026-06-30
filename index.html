@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Fascinosa - Diario Giorno per Giorno</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        serif: ['Montserrat', 'serif'],
+                    },
+                    colors: {
+                        costa: { yellow: '#FFB81C', blue: '#0033A0', light: '#00B5E2', dark: '#00205B' },
+                        cruise: { 50: '#f0f9ff', 100: '#e0f2fe', 800: '#075985', 900: '#0c4a6e', 950: '#082f49' },
+                        accent: { gold: '#fbbf24', coral: '#fb7185' }
+                    },
+                    animation: {
+                        'wave': 'wave-anim 20s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        'wave-anim': {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        'fadeIn': {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(8, 47, 73, 0.8); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #FFB81C; border-radius: 3px; }
+        
+        .ocean-bg {
+            background: linear-gradient(135deg, #00205B 0%, #075985 50%, #00B5E2 100%);
+            background-size: 200% 200%;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="ocean-bg text-slate-100 font-sans h-full flex flex-col overflow-hidden selection:bg-costa-yellow selection:text-costa-dark animate-wave">
+    <div class="absolute inset-0 bg-cruise-950/70 z-0 pointer-events-none"></div>
+
+    <!-- HEADER -->
+    <header class="glass-panel border-b border-white/10 py-3 px-4 flex items-center justify-between shrink-0 sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-costa-yellow to-yellow-300 p-2 rounded-xl text-costa-dark font-bold text-lg shadow-lg">
+                <i class="fa-solid fa-ship"></i>
+            </div>
+            <div>
+                <h1 class="font-serif text-lg md:text-xl font-black tracking-tight text-white">Costa <span class="text-costa-yellow">Fascinosa</span></h1>
+                <p class="text-[10px] md:text-xs text-cruise-100 font-medium">Giuseppe & Isa • 26 Luglio - 2 Agosto 2026</p>
+            </div>
+        </div>
+        <div class="hidden sm:flex flex-col items-end bg-black/30 py-1 px-3 rounded-lg border border-white/10">
+            <span class="text-[9px] uppercase tracking-widest text-cruise-100">CABINA</span>
+            <span class="text-xs font-bold text-costa-yellow"><i class="fa-solid fa-door-closed mr-1"></i> Garantita</span>
+        </div>
+    </header>
+
+    <!-- APP WRAPPER -->
+    <div class="flex flex-col md:flex-row flex-1 overflow-hidden relative z-10">
+        
+        <!-- SIDEBAR -->
+        <nav class="glass-panel md:w-64 shrink-0 flex md:flex-row md:flex-col justify-around md:justify-start p-2 md:p-4 border-t md:border-t-0 md:border-r border-white/10 md:space-y-2 order-last md:order-first z-40 overflow-x-auto custom-scrollbar">
+            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn active flex flex-col md:flex-row items-center md:space-x-3 w-full py-2.5 px-3 rounded-xl text-[10px] md:text-sm font-bold tracking-wide transition-all duration-200 bg-white text-costa-dark shadow-lg">
+                <i class="fa-solid fa-compass text-lg md:text-base text-costa-light"></i>
+                <span class="mt-1 md:mt-0">Dashboard</span>
+            </button>
+            <button onclick="switchTab('diary')" id="btn-diary" class="nav-btn flex flex-col md:flex-row items-center md:space-x-3 w-full py-2.5 px-3 rounded-xl text-[10px] md:text-sm font-bold tracking-wide transition-all duration-200 text-cruise-100 hover:bg-white/10">
+                <i class="fa-regular fa-calendar-days text-lg md:text-base text-costa-yellow"></i>
+                <span class="mt-1 md:mt-0">Giorno per Giorno</span>
+            </button>
+            <button onclick="switchTab('mykonos')" id="btn-mykonos" class="nav-btn flex flex-col md:flex-row items-center md:space-x-3 w-full py-2.5 px-3 rounded-xl text-[10px] md:text-sm font-bold tracking-wide transition-all duration-200 text-cruise-100 hover:bg-white/10">
+                <i class="fa-solid fa-house-chimney-window text-lg md:text-base text-blue-400"></i>
+                <span class="mt-1 md:mt-0">Le Casette Blu</span>
+            </button>
+            <button onclick="switchTab('food')" id="btn-food" class="nav-btn flex flex-col md:flex-row items-center md:space-x-3 w-full py-2.5 px-3 rounded-xl text-[10px] md:text-sm font-bold tracking-wide transition-all duration-200 text-cruise-100 hover:bg-white/10">
+                <i class="fa-solid fa-utensils text-lg md:text-base text-accent-coral"></i>
+                <span class="mt-1 md:mt-0">Food & Ristoranti</span>
+            </button>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 custom-scrollbar" id="content-area">
+            
+            <!-- DASHBOARD TAB -->
+            <div id="tab-dashboard" class="tab-content space-y-6 animate-fade-in">
+                <div class="relative rounded-3xl overflow-hidden bg-costa-dark p-6 md:p-8 border border-white/20 shadow-2xl min-h-[260px] flex flex-col justify-end">
+                    <div class="absolute inset-0 opacity-60 bg-cover bg-center mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1599839619722-39751411ea63?q=80&w=1200&auto=format&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-costa-dark via-costa-dark/60 to-transparent"></div>
+                    <div class="relative z-10 space-y-3">
+                        <span class="bg-costa-yellow text-costa-dark text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-md">Prenotazione: CONFERMATA</span>
+                        <h2 class="font-serif text-3xl md:text-5xl font-black text-white leading-tight">Benvenuti a Bordo,<br><span class="text-costa-light font-sans italic font-light">Giuseppe & Isa!</span></h2>
+                        <p class="text-sm md:text-base text-cruise-100 max-w-2xl">Abbiamo creato il vostro diario di viaggio definitivo. Dalle casette bianche e blu di Mykonos ai templi di Atene, con ogni orario di sbarco e imbarco calcolato al minuto.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-3">
+                    <h3 class="font-serif text-xl font-bold text-white"><i class="fa-solid fa-circle-exclamation text-costa-yellow mr-2"></i>Nota su Santorini e le "Casette Blu"</h3>
+                    <p class="text-sm text-cruise-50 leading-relaxed">
+                        L'itinerario ufficiale della vostra crociera non prevede la tappa a Santorini. **Tuttavia, il vostro desiderio è esaudito!** Il Giorno 3 sarete a **Mykonos**: qui troverete i vicoli bianchi e blu identici a quelli di Santorini, i mulini a vento e persino le caratteristiche chiesette con la cupola azzurra. Nel "Giorno 3" vi ho indicato esattamente dove fotografarle!
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= DIARIO GIORNO PER GIORNO TAB ================= -->
+            <div id="tab-diary" class="tab-content hidden space-y-6">
+                
+                <div class="glass-panel p-4 rounded-2xl border border-costa-yellow/30 text-center">
+                    <h2 class="text-xl md:text-2xl font-serif font-bold text-white mb-2">Il Vostro Diario di Viaggio</h2>
+                    <p class="text-xs text-cruise-100">Seleziona il giorno per vedere orari, foto, mappe e cosa fare dal momento in cui scendi a quando risali a bordo.</p>
+                </div>
+
+                <!-- Day Navigation Buttons -->
+                <div class="flex space-x-2 bg-black/30 p-2 rounded-xl border border-white/10 overflow-x-auto custom-scrollbar">
+                    <button onclick="switchDay('day1')" id="btn-day1" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-costa-yellow text-costa-dark shadow-md transition">1. Taranto</button>
+                    <button onclick="switchDay('day2')" id="btn-day2" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">2. Cefalonia</button>
+                    <button onclick="switchDay('day3')" id="btn-day3" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">3. Mykonos</button>
+                    <button onclick="switchDay('day4')" id="btn-day4" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">4. Atene</button>
+                    <button onclick="switchDay('day5')" id="btn-day5" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">5. In Mare</button>
+                    <button onclick="switchDay('day6')" id="btn-day6" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">6. Malta</button>
+                    <button onclick="switchDay('day7')" id="btn-day7" class="day-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-white/10 text-white hover:bg-white/20 transition">7. Catania</button>
+                </div>
+
+                <!-- DAY 1: TARANTO -->
+                <div id="content-day1" class="day-content animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1596422846543-7fa570183df5?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 1: L'Inizio del Sogno</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-yellow text-costa-dark px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">14:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Arrivo e Imbarco al Palacrociere</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Consegnate i bagagli agli addetti Costa al terminal di Taranto (ve li faranno trovare davanti alla porta della vostra cabina). Fate il check-in, ricevete la vostra "Carta Costa" ed entrate nella maestosa Costa Fascinosa.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">15:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Scoperta della Nave</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Andate in cabina a rinfrescarvi, poi salite al ponte buffet (Ponte 9) per uno spuntino di benvenuto. Esplorate i ponti piscina e godetevi la musica.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">17:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">PARTENZA UFFICIALE</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Tutti sui ponti esterni superiori! La nave salperà da Taranto. Potrete ammirare il Castello Aragonese dal mare mentre sorseggiate un drink per brindare all'inizio della vacanza.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 2: CEFALONIA -->
+                <div id="content-day2" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1613511874291-7685600cb812?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 2: Cefalonia (Grecia)</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">08:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Sbarco ad Argostoli</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave arriva nel porto di Argostoli (isola di Cefalonia). Fate colazione abbondante al buffet e scendete a terra.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">09:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Visita alla Grotta di Melissani</h4>
+                                <p class="text-sm text-cruise-100 mt-1">All'uscita del porto, contrattate con un taxi locale per farvi portare al lago sotterraneo di Melissani (nella foto sopra). Il sole entra dal soffitto crollato illuminando l'acqua di un blu irreale. Farete il giro in barchetta a remi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">12:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tartarughe sul Lungomare</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Tornate al porto di Argostoli e passeggiate lungo il molo "Koutavos". Avvicinatevi ai pescherecci locali: l'acqua è così limpida che potrete fotografare le tartarughe giganti <em>Caretta Caretta</em> che nuotano liberamente vicino alle barche!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-accent-coral text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">15:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tutti a Bordo</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Orario limite tassativo per risalire in nave.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">16:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Partenza per Mykonos</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave salpa verso il Mar Egeo profondo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 3: MYKONOS (THE BLUE HOUSES) -->
+                <div id="content-day3" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-blue-400/50 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                        <img src="https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 3: Mykonos (Le Casette Blu)</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-blue-400/30 space-y-5">
+                        
+                        <div class="bg-blue-900/40 p-4 rounded-xl border border-blue-400/30 mb-4">
+                            <h4 class="text-blue-300 font-bold"><i class="fa-solid fa-camera mr-2"></i>Missione "Casette Greche" Attivata!</h4>
+                            <p class="text-xs text-cruise-100 mt-1">Oggi vedrete esattamente ciò che desiderate: muri di calce bianca, porte e finestre azzurre, e viuzze strette! Sarete qui dal pranzo a tarda notte.</p>
+                        </div>
+
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">12:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Sbarco al Porto di Tourlos</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave attracca. Scesi a terra, <strong>non camminate a piedi</strong> verso il centro. Cercate la biglietteria del <strong>SeaBus</strong> (la barca navetta, costa 2€) che in 10 minuti vi porta al Porto Vecchio (la Città Vecchia o "Chora").</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">13:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Il Labirinto Bianco e Azzurro</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Scesi dal SeaBus, siete a Chora. Iniziate a perdervi tra i vicoli stretti. I pavimenti sono in pietra grigia con le fughe dipinte di bianco. Le case sono quadrate, immacolate, con porte di legno blu acceso. Cercate la chiesa di <strong>Agios Nikolaos</strong>: ha esattamente la cupola azzurra tipica delle isole Cicladi (stile Santorini)!</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">16:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Little Venice & Mulini a Vento</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Sbucate sul mare a "Little Venice" (Piccola Venezia), dove antiche case bianche dai balconi colorati emergono direttamente dalle onde. Lì vicino, salite sulla collinetta per scattare foto ai 16 leggendari <strong>Mulini a Vento (Kato Mili)</strong>.</p>
+                                <img src="https://images.unsplash.com/photo-1548231267-331b268fef76?q=80&w=800&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl mt-3 border border-white/20" alt="">
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">19:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Cena al Tramonto</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Essendo la nave ferma fino a tardi, godetevi un piatto di Gyros Pita o Moussaka in una tavernetta locale. Il tramonto a Little Venice colorerà di rosa tutte le case bianche.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-accent-coral text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">22:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tutti a Bordo</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Riprendete il SeaBus per tornare al porto di Tourlos e risalire sulla nave.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-costa-yellow text-costa-dark px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">23:15</div>
+                            <div>
+                                <h4 class="font-bold text-costa-yellow text-lg">EVENTO: Mykonos Bay Sea Party</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave si ferma al largo, in baia. Ci sarà una festa spettacolare sui ponti della nave. Ballerete sotto le stelle con la vista dell'isola di Mykonos completamente illuminata di notte!</p>
+                            </div>
+                        </div>
+                        
+                        <a href="https://www.google.com/maps/dir/Mykonos+New+Port/Agios+Nikolaos,+Mykonos/Little+Venice,+Mykonos/Mykonos+Windmills" target="_blank" class="block w-full text-center bg-blue-500/20 hover:bg-blue-500/40 border border-blue-400 text-white font-bold py-3 px-4 rounded-xl text-sm transition mt-4">
+                            <i class="fa-solid fa-location-arrow mr-2"></i> MAPPA PASSO PASSO A MYKONOS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DAY 4: ATENE -->
+                <div id="content-day4" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1555992828-ca4dbe41d294?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 4: L'Antica Atene</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">07:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Sbarco al Porto del Pireo</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Sveglia presto! Scendete dalla nave. Camminate per circa 20 minuti o prendete un bus del porto per raggiungere la <strong>Stazione Metro "Piraeus"</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">08:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Verso l'Acropoli (Metro Linea 1 Verde)</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Prendete la metro verde dal Pireo e scendete a <strong>Monastiraki</strong> o <strong>Thissio</strong>. Da lì, a piedi, iniziate la salita per l'Acropoli attraverso i vicoli bellissimi della Plaka. (Andate presto per evitare il caldo forte!)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">10:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Il Maestoso Partenone</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Siete in cima. Godetevi la vista monumentale del Partenone, dell'Eretteo e il panorama infinito sulla città bianca di Atene.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">13:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Piazza Syntagma (Cambio Guardia)</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Scendete e andate verso la piazza del parlamento (Syntagma). Ogni ora esatta c'è lo spettacolare cambio della guardia degli <em>Euzoni</em>, i soldati greci con le scarpe con i pompon.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-accent-coral text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">18:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tutti a Bordo</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Riprendete la metro verso il Pireo per tempo. Orario limite per risalire.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">19:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Partenza</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 5: NAVIGAZIONE -->
+                <div id="content-day5" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 5: Navigazione (Relax Totale)</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="bg-costa-yellow/20 p-4 rounded-xl border border-costa-yellow/30 text-center mb-4">
+                            <h4 class="text-costa-yellow font-bold text-lg">Oggi non si scende!</h4>
+                            <p class="text-xs text-cruise-50 mt-1">La nave viaggia da Atene fino a Malta attraverso il Mar Mediterraneo.</p>
+                        </div>
+                        <p class="text-sm text-cruise-100 leading-relaxed">
+                            È il giorno in cui si vive davvero la nave <strong>Costa Fascinosa</strong>.<br><br>
+                            - <strong>Sveglia:</strong> Nessuna fretta. Dormite quanto volete.<br>
+                            - <strong>Mattina:</strong> Godetevi il sole ai ponti piscina, fate il bagno negli idromassaggi o leggete un libro guardando la scia della nave.<br>
+                            - <strong>Pomeriggio:</strong> Andate alla Samsara Spa (a pagamento) per una sauna vista mare, o partecipate ai giochi dell'animazione.<br>
+                            - <strong>Sera:</strong> Vestitevi eleganti! Spesso nei giorni di navigazione c'è la <strong>Cena di Gala</strong> con il menù speciale dello chef, seguita da uno spettacolo incredibile nel grandioso teatro della nave.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DAY 6: MALTA -->
+                <div id="content-day6" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1537812543419-74d15615a1cb?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 6: Malta (La Fortezza)</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">08:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">L'Ingresso in Porto (Da Vedere!)</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Svegliatevi presto e salite sui ponti esterni. L'ingresso della nave nel porto naturale di La Valletta è uno dei più stretti, scenografici e antichi del mondo. Passerà accanto a enormi muraglie di pietra gialla dei Cavalieri di Malta.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-yellow text-costa-dark px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">09:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Sbarco</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave si ferma letteralmente sotto la città. Scendete a piedi e camminate per 10 minuti fino al <strong>Barrakka Lift</strong> (un grande ascensore d'acciaio incastonato nelle mura).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">10:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Upper Barrakka Gardens</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Saliti con l'ascensore, vi troverete nei giardini sospesi. C'è un panorama pazzesco sulla vostra nave e sulla baia! Alle 12:00 esatte, soldati maltesi sparano colpi a salve dai cannoni storici sotto i giardini.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">12:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Concattedrale di San Giovanni</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Passeggiate per le vie di La Valletta (guardate i caratteristici balconi di legno colorato "Gallarija"). Visitate la Concattedrale: da fuori sembra semplice, ma dentro è interamente ricoperta di oro zecchino e ospita quadri del Caravaggio.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-accent-coral text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">18:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tutti a Bordo</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">19:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Partenza</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-costa-dark text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">23:30</div>
+                            <div>
+                                <h4 class="font-bold text-costa-yellow text-lg">EVENTO: Sea of Stars (Stretto di Sicilia)</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Di notte, mentre attraverserete lo Stretto di Sicilia (lontano da ogni città), la nave spegnerà le luci superflue dei ponti esterni. Potrete ammirare la Via Lattea ad occhio nudo cullati dalle onde. Estremamente romantico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 7: CATANIA -->
+                <div id="content-day7" class="day-content hidden animate-fade-in space-y-6">
+                    <div class="h-48 rounded-2xl overflow-hidden relative border border-white/20">
+                        <img src="https://images.unsplash.com/photo-1582297127607-bb7a8f3b7f6c?q=80&w=1200&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-costa-dark to-transparent flex items-end p-5">
+                            <h3 class="text-3xl font-serif font-black text-white">Giorno 7: Catania & L'Etna</h3>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-costa-light text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">07:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Sbarco in Sicilia</h4>
+                                <p class="text-sm text-cruise-100 mt-1">La nave arriva vicinissima al centro città. Uscite a piedi dal porto in totale autonomia.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">09:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Piazza del Duomo & Mercato</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Andate alla celebre Piazza del Duomo, ammirate "U Liotru" (la statua dell'elefantino di pietra lavica nera). Lì dietro c'è il vivacissimo e caotico Mercato della Pescheria. Tuffatevi nei profumi veri del sud Italia!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-white/10 text-costa-yellow px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">12:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Food Siciliano</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Non tornate in nave per pranzo! Mangiate un grande arancino al ragù e concludete con un cannolo siciliano riempito di ricotta freschissima al momento.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-accent-coral text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">16:30</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Tutti a Bordo</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 border-b border-white/10 pb-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">17:00</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Partenza</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-red-900/60 text-white px-3 py-1 rounded font-bold text-lg mt-1 shrink-0">17:45</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">EVENTO: Etna Skyline Wine Experience</h4>
+                                <p class="text-sm text-cruise-100 mt-1">Mentre la nave naviga sottocosta per risalire verso Taranto, potrete ammirare l'immensa sagoma del vulcano Etna dal mare (se fumante, è incredibile!), degustando ottimi vini sui ponti del lido.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= MYKONOS E CASETTE GRECHE TAB ================= -->
+            <div id="tab-mykonos" class="tab-content hidden space-y-6">
+                <div class="glass-panel p-4 rounded-2xl border border-blue-400/30 text-center animate-fade-in">
+                    <h2 class="text-xl md:text-2xl font-serif font-bold text-white mb-2">Mykonos: La tua Santorini personale!</h2>
+                    <p class="text-xs text-cruise-100">Cercavate le famose casette bianche greche con i dettagli blu? Eccole. Sarete a Mykonos, l'isola "gemella" architettonica di Santorini.</p>
+                </div>
+
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 flex flex-col lg:flex-row hover:border-blue-400/50 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?q=80&w=800&auto=format&fit=crop" alt="" class="w-full lg:w-1/2 h-64 object-cover">
+                    <div class="p-6 space-y-4 flex flex-col justify-center">
+                        <h3 class="font-serif text-2xl font-bold text-white">Il Fascino delle Cicladi</h3>
+                        <p class="text-sm text-cruise-50 leading-relaxed">
+                            Santorini e Mykonos appartengono allo stesso gruppo di isole (Le Cicladi). Questo significa che l'architettura è la stessa: strade di pietra chiara, muri accecanti fatti a calce bianca ogni anno, e dettagli (porte, imposte, cupole) in blu oltremare per respingere il calore.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
+                        <img src="https://images.unsplash.com/photo-1548231267-331b268fef76?q=80&w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl border border-white/20" alt="">
+                        <h4 class="font-bold text-white text-lg">Little Venice</h4>
+                        <p class="text-xs text-cruise-100">Casette storiche bianche costruite direttamente sull'acqua. I loro balconi in legno a strapiombo sulle onde offrono scorci fotografici incredibili, perfetti al tramonto.</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-3">
+                        <img src="https://images.unsplash.com/photo-1555513222-38b4cbfdfab0?q=80&w=600&auto=format&fit=crop" class="w-full h-32 object-cover rounded-xl border border-white/20" alt="">
+                        <h4 class="font-bold text-white text-lg">Agios Nikolaos (Cupola Blu)</h4>
+                        <p class="text-xs text-cruise-100">Cercavate le cupole blu? Nel cuore del porto vecchio di Mykonos (Chora) sorge la chiesetta di San Nicola. Mura candide ed una stupenda cupola blu. È la foto perfetta che desiderate!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= FOOD TAB (A TERRA E A BORDO) ================= -->
+            <div id="tab-food" class="tab-content hidden space-y-6">
+                
+                <div class="glass-panel p-4 rounded-2xl border border-accent-coral/30 text-center animate-fade-in">
+                    <h2 class="text-xl md:text-2xl font-serif font-bold text-white mb-2">Cosa Mangiare in Crociera</h2>
+                    <p class="text-xs text-cruise-100">Avete la pensione completa a bordo, ma vi indico i piatti che dovete assolutamente assaggiare a terra!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Cibo in Grecia -->
+                    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-4">
+                        <div class="flex items-center space-x-3 mb-2 border-b border-white/10 pb-2">
+                            <i class="fa-solid fa-leaf text-2xl text-blue-400"></i>
+                            <h3 class="font-serif text-xl font-bold text-white">In Grecia (Kefalonia, Mykonos, Atene)</h3>
+                        </div>
+                        
+                        <div class="space-y-3 text-xs text-cruise-100">
+                            <div class="bg-black/20 p-3 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white text-sm mb-1">Gyros Pita</h4>
+                                <p>Lo street food greco per eccellenza. Carne di maiale o pollo cotta allo spiedo, tagliata sottile e servita dentro una piadina calda e spessa, con pomodori, cipolla, patatine fritte e salsa tzatziki (yogurt, cetriolo e aglio). <em>Costo: 3-5€</em></p>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white text-sm mb-1">Moussaka</h4>
+                                <p>Come una parmigiana/lasagna greca. Strati di melanzane fritte, patate, ragù di carne e tantissima besciamella gratinata al forno. Perfetta da mangiare a cena a Mykonos.</p>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white text-sm mb-1">Insalata Greca (Horiatiki)</h4>
+                                <p>Freschissima: pomodori, cetrioli, peperoni, olive Kalamata e un blocco gigante di vero formaggio Feta sopra, condita con olio d'oliva e origano.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cibo Malta & Sicilia -->
+                    <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-4">
+                        <div class="flex items-center space-x-3 mb-2 border-b border-white/10 pb-2">
+                            <i class="fa-solid fa-pizza-slice text-2xl text-orange-400"></i>
+                            <h3 class="font-serif text-xl font-bold text-white">Malta & Catania</h3>
+                        </div>
+                        
+                        <div class="space-y-3 text-xs text-cruise-100">
+                            <div class="bg-black/20 p-3 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white text-sm mb-1">I Pastizzi (A Malta)</h4>
+                                <p>Scesi a La Valletta, cercate una pastizzeria. I pastizzi sono fagottini di pasta sfoglia croccante, ripieni di ricotta calda o crema di piselli. Costano pochi centesimi e sono deliziosi!</p>
+                            </div>
+                            <div class="bg-black/20 p-3 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white text-sm mb-1">Arancino e Cannolo (Catania)</h4>
+                                <p>A Catania non potete non mangiare l'Arancino (ripieno di ragù e frittissimo) e un cannolo siciliano riempito di ricotta zuccherata al momento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cibo a Bordo -->
+                    <div class="glass-panel md:col-span-2 p-5 rounded-2xl border border-costa-yellow/30 space-y-4">
+                        <div class="flex items-center space-x-3 mb-2 border-b border-white/10 pb-2">
+                            <i class="fa-solid fa-ship text-2xl text-costa-yellow"></i>
+                            <h3 class="font-serif text-xl font-bold text-white">Il Cibo a Bordo (Pensione Completa)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-cruise-100">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li><strong>Buffet (Aperto di giorno):</strong> Mangiate quanto volete a colazione e pranzo. Troverete isole per pizza, pasta saltata, grill, verdure e dolci. I distributori di acqua e ghiaccio qui sono gratuiti.</li>
+                                <li><strong>Ristorante Principale (Alla sera):</strong> Avrete il vostro tavolo assegnato. Ordinerete da un menù alla carta. I piatti sono curatissimi (spesso creati in collaborazione con chef stellati come Bruno Barbieri). Il cibo è incluso.</li>
+                            </ul>
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                <strong>Attenzione alle Bevande Extra:</strong> Se non avete acquistato pacchetti bevande speciali prima di partire, al ristorante l'acqua in bottiglia, il vino in calice, le bibite in lattina e i caffè al bar si pagano a parte sul vostro conto cabina strisciando la Carta Costa.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer class="glass-panel text-cruise-100 text-[10px] text-center py-2 border-t border-white/10 shrink-0 flex flex-col sm:flex-row justify-between items-center px-4 space-y-1 sm:space-y-0 relative z-10">
+        <div>Costa Fascinosa | Grecia, Malta e Sicilia | App esclusiva per Giuseppe & Isa</div>
+        <div class="text-costa-yellow font-bold"><i class="fa-solid fa-anchor mr-1"></i> Buona Navigazione!</div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Main Tab Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('bg-white', 'text-costa-dark', 'shadow-lg');
+                el.classList.add('text-cruise-100', 'hover:bg-white/10');
+            });
+            
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-cruise-100', 'hover:bg-white/10');
+            activeBtn.classList.add('bg-white', 'text-costa-dark', 'shadow-lg');
+            
+            // If switching to itinerary, show day 1 by default
+            if(tabId === 'diary') {
+                switchDay('day1');
+            }
+        }
+
+        // Sub-Tab Switcher for the Days inside the Diary
+        function switchDay(dayId) {
+            document.querySelectorAll('.day-content').forEach(el => el.classList.add('hidden'));
+            
+            document.querySelectorAll('.day-btn').forEach(el => {
+                el.classList.remove('bg-costa-yellow', 'text-costa-dark', 'shadow-md');
+                el.classList.add('bg-white/10', 'text-white', 'hover:bg-white/20');
+            });
+            
+            document.getElementById(`content-${dayId}`).classList.remove('hidden');
+            
+            const activeBtn = document.getElementById(`btn-${dayId}`);
+            activeBtn.classList.remove('bg-white/10', 'text-white', 'hover:bg-white/20');
+            activeBtn.classList.add('bg-costa-yellow', 'text-costa-dark', 'shadow-md');
+        }
+    </script>
+</body>
+</html>
